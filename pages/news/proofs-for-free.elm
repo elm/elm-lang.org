@@ -36,7 +36,7 @@ Since then, there have been four landmark results in typed functional languages 
 
 ### 1. Type Soundness (inferred in linear time)
 
-Elm programmers often observe that “if it compiles, it works.” They feel this way because Elm’s type system is based on a classic proof technique. The standard technique described in [A Syntactic Approach to Type Soundness](https://www.cse.chalmers.se/~coquand/TSUG/WrightFelleisen.pdf) is to prove:
+Elm programmers often observe that “if it compiles, it works.” They feel this way because Elm’s type system is based on a classic proof technique. The standard technique described in [A Syntactic Approach to Type Soundness](/assets/papers/type-soundness.pdf) is to prove:
 
   1. **Progress.** A well-typed program can always step forward one step.
   2. **Preservation.** The next step is always another well-typed program.
@@ -50,7 +50,7 @@ In 1976, two independent PhDs showed how these types can be inferred in linear t
 
 Do you ever get null pointer exceptions? Do you ever get exceptions you were not expecting? It turns out that proving the absense of these bugs in programming languages with `null` and with `throw`/`catch` is pretty difficult.
 
-Rather than adding these error-prone language features, what if a language could express equivalent ideas as normal data? That way they would be subject to the type soundness proof that guarantees that we never run into unexpected data and our programs never crash. This became possible when a language called Hope introduced Algebraic Data Types (ADTs) and Exhaustiveness Checking [in 1980](TODO). (You may know this feature as enums in Rust, custom types in Elm, or union types in Java and C#.)
+Rather than adding these error-prone language features, what if a language could express equivalent ideas as normal data? That way they would be subject to the type soundness proof that guarantees that we never run into unexpected data and our programs never crash. This became possible when a language called Hope introduced Algebraic Data Types (ADTs) and Exhaustiveness Checking [in 1980](/assets/papers/hope.pdf). (You may know this feature as enums in Rust, custom types in Elm, or union types in Java and C#.)
 
 Proving progress and preservation for ADTs is relatively simple, and from there, some very nasty categories of bugs become impossible! Nullable values can instead be represented explicitly as `Maybe` values. Exceptions can instead be represented explicitly as `Result` values. This is how Elm can make guarantees like **no null pointer exceptions** and **no uncaught exceptions**.
 
@@ -65,7 +65,7 @@ Have you ever experienced a Heisenbug that is only reproducable under very speci
 
 It is extremely difficult to prove anything about aliasing, and static analysis techniques can take pretty high polynomial time depending on your specific goals.
 
-Our goal is proofs for free though, so in Elm, all values are immutable. If mutation is not possible, then aliasing is not possible either... Therefore, we know that **every single program ever written in Elm will be free of aliasing bugs!** The viability of sidestepping aliasing entirely was established over decades in Standard ML, OCaml, Haskell, Erlang, etc. They developed practical immutable data structures that cover a wide range of scenarios. Read about them in [Purely Functional Data Structures](https://www.cs.tufts.edu/~nr/cs257/archive/chris-okasaki/dissertation.pdf) from 1996. Going for full immutability is particularly suitable for concurrent systems like databases, servers, and web apps. (JavaScript is single-threaded, but async/await introduces cooperative concurrency!)
+Our goal is proofs for free though, so in Elm, all values are immutable. If mutation is not possible, then aliasing is not possible either... Therefore, we know that **every single program ever written in Elm will be free of aliasing bugs!** The viability of sidestepping aliasing entirely was established over decades in Standard ML, OCaml, Haskell, Erlang, etc. They developed practical immutable data structures that cover a wide range of scenarios. Read about them in [Purely Functional Data Structures](/assets/papers/purely-functional-data-structures.pdf) from 1996. Going for full immutability is particularly suitable for concurrent systems like databases, servers, and web apps. (JavaScript is single-threaded, but async/await introduces cooperative concurrency!)
 
 Another proof for free.
 
@@ -76,7 +76,7 @@ Do you worry about supply chain attacks? It feels like every month there is anot
 
 The core issue is that every JS function can have arbitrary side-effects: sending HTTP requests, fingerprinting your browser, etc. Such an exploit may also be constructed dynamically, so the only way to figure out if a JS program does this is to audit all possible execution paths. This makes it very difficult to prove that JS programs lack such behaviors.
 
-Just like with null and try/catch, side-effects are a language feature that make proofs very difficult. And just like with `Maybe` and `Result`, side-effects can instead be represented explicitly as `Cmd` and `Task` values. This idea was pioneered by [Imperative Functional Programming](TODO) in 1993, and the goal of my undergraduate thesis work was to make these interactive functional programs easier to write. You can check out [The Elm Architecture](https://guide.elm-lang.org/effects/) to see the ideas in a more accessible form.
+Just like with null and try/catch, side-effects are a language feature that make proofs very difficult. And just like with `Maybe` and `Result`, side-effects can instead be represented explicitly as `Cmd` and `Task` values. This idea was pioneered by [Imperative Functional Programming](/assets/papers/imperative-fp.pdf) in 1993, and the goal of my undergraduate thesis work was to make these interactive functional programs easier to write. You can check out [The Elm Architecture](https://guide.elm-lang.org/effects/) to see the ideas in a more accessible form.
 
 The end result is that Elm can provide guarantees like **this function has no side-effects**. From there, a security audit can often be as simple as checking the API of a package. If none of the functions return a `Cmd` or `Task` value, patch releases becomes much less risky.
 
@@ -92,7 +92,7 @@ This is where our other two proof approaches come in. Trying to prove your speci
 
 ### Testing
 
-With testing, you are essentially attempting a proof-by-contradiction. You claim that “this property holds about my program” and then you try to provide a counter-example. Proof-by-contradiction! My program is actually wrong! The trouble is that it is not possible to try all possible inputs for anything beyond the most trivial programs. This is why Dijkstra observed in [Notes on Structured Programming](https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD249/EWD249.html) in 1970 that “Program testing can be used to show the presence of bugs, but never to show their absence!”
+With testing, you are essentially attempting a proof-by-contradiction. You claim that “this property holds about my program” and then you try to provide a counter-example. Proof-by-contradiction! My program is actually wrong! The trouble is that it is not possible to try all possible inputs for anything beyond the most trivial programs. This is why Dijkstra observed in [Notes on Structured Programming](/assets/papers/structured-programming.pdf) in 1970 that “Program testing can be used to show the presence of bugs, but never to show their absence!”
 
 That said, obviously testing is a useful technique! It is easy to set up, and it often turns up mistakes. (Especially in languages that do not offer any proofs for free!)
 
