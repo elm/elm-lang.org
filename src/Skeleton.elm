@@ -64,6 +64,7 @@ header tab =
             [ viewTab tab Examples "examples" "/examples"
             , viewTab tab Docs "docs" "/docs"
             , viewTab tab Community "community" "/community"
+            , viewTab tab Other "sponsor" "https://github.com/sponsors/elm"
             , viewTab tab News "news" "/news"
             ]
         ]
