@@ -48,7 +48,7 @@ In 1976, two independent PhDs showed how these types can be inferred in linear t
 
 ### 2. Algebraic Data Types
 
-Do you ever get null pointer exceptions? Do you ever get exceptions you were not expecting? It turns out that proving the absense of these bugs in programming languages with `null` and with `throw`/`catch` is pretty difficult.
+Do you ever get null pointer exceptions? Do you ever get exceptions you were not expecting? It turns out that proving the absence of these bugs in programming languages with `null` and with `throw`/`catch` is pretty difficult.
 
 Rather than adding these error-prone language features, what if a language could express equivalent ideas as normal data? That way they would be subject to the type soundness proof that guarantees that we never run into unexpected data and our programs never crash. This became possible when a language called Hope introduced Algebraic Data Types (ADTs) and Exhaustiveness Checking [in 1980](/assets/papers/hope.pdf). (You may know this feature as enums in Rust, custom types in Elm, or union types in Java and C#.)
 
@@ -61,7 +61,7 @@ Two more proofs for free.
 
 ### 3. Immutability
 
-Have you ever experienced a Heisenbug that is only reproducable under very specific conditions? Spending hours looking at stack traces to try to figure out the exact event order needed to reproduce? The formal name for this problem is **aliasing**. It is when two seemingly independent functions are mutating the same data. It is common in JavaScript because the language itself makes it so easy to (1) bounce between promises, async/await, callbacks, etc. and (2) accidentally share mutable state in unexpected ways. All of your most annoying bugs are probably aliasing bugs!
+Have you ever experienced a Heisenbug that is only reproducible under very specific conditions? Spending hours looking at stack traces to try to figure out the exact event order needed to reproduce? The formal name for this problem is **aliasing**. It is when two seemingly independent functions are mutating the same data. It is common in JavaScript because the language itself makes it so easy to (1) bounce between promises, async/await, callbacks, etc. and (2) accidentally share mutable state in unexpected ways. All of your most annoying bugs are probably aliasing bugs!
 
 It is extremely difficult to prove anything about aliasing, and static analysis techniques can take pretty high polynomial time depending on your specific goals.
 
