@@ -25,8 +25,7 @@ For the latest posts, podcasts, and packages:
 For more in-depth conversation:
 
 * [Discourse](https://discourse.elm-lang.org/)
-* [Slack](/community/slack)
-* [Meetups](https://www.meetup.com/topics/elm-programming/all/)
+* [Discord](https://discord.gg/jdvBHYhWQe)
 * [Reddit](https://www.reddit.com/r/elm)
 
 <br>
