@@ -760,6 +760,7 @@ toplevel =
   [ Link "Examples" "/examples"
   , Link "Docs" "/docs"
   , Link "Community" "/community"
+  , Link "Sponsor" "https://github.com/sponsors/elm"
   , Link "News" "/news"
   ]
 
