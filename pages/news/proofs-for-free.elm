@@ -124,6 +124,6 @@ Why *default* to a language like JS or TS where you face the literally impossibl
 
 And if you want to get into the fancier proof assistants, languages like Lean and Rocq are essentially Elm with way fancier types. (ML family languages are designed to be good for proving program properties, so they all share the same essential details.) If you start with a simple functional language like Elm, when you come up with your own theorems to prove, you will have a solid foundation in the subset of typed functional languages where it is possible to infer types in linear time.
 
-It will be interesting to see where people end up, and I hope you have fun as you work with the various typed functional languages that are built for writing provably correct programs. And if you end up liking Elm, please consider supporting the project through [GitHub](https://github.com/sponsors/elm) or [Acadia](https://acadia.engineering/support)!
+It will be interesting to see where people end up, and I hope you have fun as you work with the various typed functional languages that are built for writing provably correct programs. And if you end up liking Elm, please consider supporting the project through [GitHub](https://github.com/sponsors/elm) or [Acadia](https://acadia.engineering/support). The proofs are free, but the development is only possible with your help!
 
 """
