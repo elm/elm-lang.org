@@ -9,7 +9,7 @@ import Center
 main =
   Skeleton.news
     "Proofs for Free"
-    "Making the compiler “correct by construction”"
+    ""
     Skeleton.evan
     (Skeleton.Date 2026 12 9)
     [ Center.markdown "600px" content
