@@ -43,7 +43,7 @@ Elm programmers often observe that “if it compiles, it works.” They feel thi
 
 If both of these things are true, we have a proof that the language will never run into unexpected data! Type soundness is why **Elm programs never crash**, and why TypeScript programs sometimes do...
 
-In 1976, two independent PhDs showed how these types can be inferred in linear time. Elm uses those exact techniques, which is why Elm 0.19.4 can compile 850k lines of code from scratch in 1.8 seconds! And if your code compiles, you have a proof that the program cannot go wrong. Proofs for free! This is an incredbly powerful result that we will build upon in subsequent approaches.
+In 1976, two independent PhDs showed how these types can be inferred in linear time. Elm uses those exact techniques, which is why Elm 0.19.4 can [compile 850k lines of code from scratch in 1.8 seconds](https://bsky.app/profile/evancz.dev/post/3n3rhrgowr22i)! And if your code compiles, you have a proof that the program cannot go wrong. Proofs for free! This is an incredbly powerful result that we will build upon in subsequent approaches.
 
 
 ### 2. Algebraic Data Types
